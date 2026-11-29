@@ -1,0 +1,426 @@
+---
+import CtaBanner from "../components/CtaBanner.astro";
+import Icon from "../components/Icon.astro";
+import {
+  RATING_TIERS,
+  SHIP_TYPE_COLORS,
+  STAT_COLUMNS,
+  TIER_BAND_COLORS,
+} from "../data/reference";
+import { LINKS } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const totalCount = STAT_COLUMNS.length;
+const defaultCount = STAT_COLUMNS.filter((c) => c.defaultShown).length;
+const shipCount = STAT_COLUMNS.filter((c) => c.supportsShip).length;
+const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
+---
+
+<BaseLayout
+  title="見かた・設定"
+  description="TonangoRadar の8段階レーティングカラーの意味としきい値、艦種比・Tier帯比バーチャートの配色、設定できる全17種類の統計項目を検索・絞り込み付きで解説します。"
+>
+  <!-- Page Header -->
+  <section class="border-b border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--hud-muted)]">
+        <span class="font-bold text-[var(--color-primary)]">GUIDE 03</span>
+        <span>/</span>
+        <span>色のルール・統計項目リファレンス</span>
+      </div>
+      <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+        見かた・設定（色ルール ＆ 全17項目）
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--hud-text-secondary)] sm:text-base">
+        数値の色分けが表す強さの目安と、テーブルに追加できる全17種類の項目の意味を確認できます。
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 1: Rating Colors -->
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
+          <Icon name="palette" size={16} />
+          <span>8段階レーティングカラー</span>
+        </div>
+        <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+          数値の「色」で、プレイヤーの実力がすぐわかる
+        </h2>
+      </div>
+      <a
+        href={LINKS.wowsPr}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+      >
+        <span>Personal Rating（PR）の計算基準（WoWS Numbers）</span>
+        <Icon name="external-link" size={14} />
+      </a>
+    </div>
+
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+      PR・勝率・平均ダメージ（艦成績のみ）・プレイヤー名（設定で文字色タイプを「艦成績のPR」または「総合成績のPR」にした場合）は、数値が基準値以上になると次の8段階で色分けされます。また、実際のアプリ画面では選択中のテーマ（DARK / LIGHT）に合わせて文字が読みやすい明るさに自動調整されます。
+    </p>
+
+    <!-- Visual Rating Scale Bar -->
+    <div class="mt-5 overflow-hidden rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-200)] p-3">
+      <div class="grid h-2.5 grid-cols-8 gap-1">
+        {
+          [...RATING_TIERS].reverse().map((tier) => (
+            <div
+              title={`${tier.name} (${tier.labelJa})`}
+              style={`background-color: ${tier.darkDisplayColor};`}
+              class="rounded-[1px]"
+            />
+          ))
+        }
+      </div>
+      <div class="mt-2 flex justify-between text-[11px] text-[var(--hud-muted)]">
+        <span>成長中（赤）</span>
+        <span>標準（黄）</span>
+        <span>優秀（青緑）</span>
+        <span>超上級（濃紫）</span>
+      </div>
+    </div>
+
+    <!-- Rating Table -->
+    <div class="hud-panel mt-4 overflow-x-auto">
+      <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/70 text-xs text-[var(--hud-muted)]">
+            <th class="px-4 py-3 font-bold">ランク / 見た目の色</th>
+            <th class="px-4 py-3 font-bold">わかりやすい目安</th>
+            <th class="px-4 py-3 text-right font-bold">PR しきい値</th>
+            <th class="px-4 py-3 text-right font-bold">平均ダメージ比</th>
+            <th class="px-4 py-3 text-right font-bold">勝率</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--hud-border)]">
+          {
+            RATING_TIERS.map((tier) => (
+              <tr class="hover:bg-[var(--color-base-300)]/40">
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      title={`基準カラーコード: ${tier.baseColor}`}
+                      style={`background-color: ${tier.darkDisplayColor};`}
+                      class="inline-block h-3.5 w-3.5 shrink-0 rounded-[2px]"
+                    />
+                    <span
+                      style={`color: ${tier.darkDisplayColor};`}
+                      class="font-bold"
+                    >
+                      {tier.name}
+                    </span>
+                  </div>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="text-sm font-bold text-[var(--color-base-content)]">{tier.labelJa}</div>
+                  <div class="text-xs text-[var(--hud-muted)]">{tier.summary}</div>
+                </td>
+                <td class="font-mono-num px-4 py-3 text-right text-[var(--color-base-content)]">
+                  {tier.pr}
+                </td>
+                <td class="font-mono-num px-4 py-3 text-right text-[var(--hud-text-secondary)]">
+                  {tier.damageRatio}
+                </td>
+                <td class="font-mono-num px-4 py-3 text-right text-[var(--hud-text-secondary)]">
+                  {tier.winRate}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: Bar Charts & Clan Tag -->
+  <section class="border-y border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <h2 class="text-xl font-bold text-[var(--color-base-content)]">
+        クランタグ・割合バーチャートの配色ルール
+      </h2>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <!-- Clan Tag -->
+        <div class="hud-panel p-5">
+          <h3 class="text-sm font-bold text-[var(--color-base-content)]">クランタグの色</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[var(--hud-text-secondary)]">
+            クラン戦での所属リーグに応じた色（ゲーム内表示と同じ基準色）が自動で適用されます。テーマに合わせて見やすい明るさに自動調整されます。
+          </p>
+        </div>
+
+        <!-- Ship Type Ratio -->
+        <div class="hud-panel p-5">
+          <h3 class="text-sm font-bold text-[var(--color-base-content)]">艦種比バーチャート</h3>
+          <div class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]">
+            {
+              SHIP_TYPE_COLORS.map((item) => (
+                <div
+                  title={`${item.label}`}
+                  style={`width: ${item.samplePercent}%; background-color: ${item.color};`}
+                />
+              ))
+            }
+          </div>
+          <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[var(--hud-text-secondary)]">
+            {
+              SHIP_TYPE_COLORS.map((item) => (
+                <li class="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    style={`background-color: ${item.color};`}
+                    class="inline-block h-2.5 w-2.5 rounded-[1px]"
+                  />
+                  <span>{item.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <!-- Tier Band Ratio -->
+        <div class="hud-panel p-5">
+          <h3 class="text-sm font-bold text-[var(--color-base-content)]">Tier帯比バーチャート</h3>
+          <div class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]">
+            {
+              TIER_BAND_COLORS.map((item) => (
+                <div
+                  title={`${item.label}`}
+                  style={`width: ${item.samplePercent}%; background-color: ${item.color};`}
+                />
+              ))
+            }
+          </div>
+          <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-[var(--hud-text-secondary)]">
+            {
+              TIER_BAND_COLORS.map((item) => (
+                <li class="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    style={`background-color: ${item.color};`}
+                    class="inline-block h-2.5 w-2.5 rounded-[1px]"
+                  />
+                  <span>{item.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: All 17 Stat Columns Reference -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div>
+        <p class="text-xs font-bold text-[var(--color-primary)]">全17種類の表示項目</p>
+        <h2 class="mt-1 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+          テーブルに表示できる統計項目リファレンス
+        </h2>
+        <p class="mt-2 text-sm text-[var(--hud-text-secondary)]">
+          「艦成績（今乗っている艦）」と「総合成績（アカウント全体）」それぞれで項目を自由に組み合わせられます。
+        </p>
+      </div>
+      <div aria-live="polite" class="font-mono-num text-xs text-[var(--hud-muted)]">
+        表示中：<span id="stat-visible-count" class="font-bold text-[var(--color-base-content)]">{totalCount}</span> / {totalCount} 項目
+      </div>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="hud-panel mt-6 flex flex-col justify-between gap-3 p-4 md:flex-row md:items-center">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="表示項目の絞り込み">
+        <button
+          type="button"
+          data-filter-btn="all"
+          aria-pressed="true"
+          class="hud-filter-btn px-3 py-1.5 text-xs font-bold"
+        >
+          すべて ({totalCount})
+        </button>
+        <button
+          type="button"
+          data-filter-btn="default"
+          aria-pressed="false"
+          class="hud-filter-btn px-3 py-1.5 text-xs font-bold"
+        >
+          初期表示 ({defaultCount})
+        </button>
+        <button
+          type="button"
+          data-filter-btn="ship"
+          aria-pressed="false"
+          class="hud-filter-btn px-3 py-1.5 text-xs font-bold"
+        >
+          艦成績に対応 ({shipCount})
+        </button>
+        <button
+          type="button"
+          data-filter-btn="overall"
+          aria-pressed="false"
+          class="hud-filter-btn px-3 py-1.5 text-xs font-bold"
+        >
+          総合成績に対応 ({overallCount})
+        </button>
+      </div>
+
+      <div class="relative w-full md:w-72">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--hud-muted)]">
+          <Icon name="search" size={15} />
+        </span>
+        <input
+          id="stat-search-input"
+          type="search"
+          placeholder="項目名・キーワードで検索"
+          aria-label="統計項目を検索"
+          class="w-full rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] py-2 pl-9 pr-3 text-sm text-[var(--color-base-content)] placeholder:text-[var(--hud-muted)] focus:border-[var(--color-primary)]"
+        />
+      </div>
+    </div>
+
+    <!-- Columns Grid -->
+    <div id="stat-columns-grid" class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        STAT_COLUMNS.map((col) => {
+          const searchHaystack = `${col.name} ${col.shortName} ${col.description} ${col.note ?? ""}`.toLowerCase();
+          return (
+            <article
+              data-stat-card
+              data-default={col.defaultShown ? "true" : "false"}
+              data-ship={col.supportsShip ? "true" : "false"}
+              data-overall={col.supportsOverall ? "true" : "false"}
+              data-search={searchHaystack}
+              class="hud-panel flex flex-col justify-between p-4 sm:p-5"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2">
+                    <h3 class="text-base font-bold text-[var(--color-base-content)]">{col.name}</h3>
+                    <span class="font-mono-num text-xs text-[var(--hud-muted)]">
+                      高密度時: {col.shortName}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    {col.supportsShip && (
+                      <span
+                        class={`rounded-[2px] border px-2 py-0.5 ${
+                          col.defaultShip
+                            ? "border-[var(--color-ally)]/40 bg-[var(--color-ally-surface)] font-bold text-[var(--color-ally-text)]"
+                            : "border-[var(--hud-border)] bg-[var(--color-base-100)] font-normal text-[var(--hud-muted)]"
+                        }`}
+                      >
+                        艦：{col.defaultShip ? "初期ON" : "OFF"}
+                      </span>
+                    )}
+                    {col.supportsOverall && (
+                      <span
+                        class={`rounded-[2px] border px-2 py-0.5 ${
+                          col.defaultOverall
+                            ? "border-[var(--color-primary)]/40 bg-[var(--color-primary)]/15 font-bold text-[var(--color-primary-hover)]"
+                            : "border-[var(--hud-border)] bg-[var(--color-base-100)] font-normal text-[var(--hud-muted)]"
+                        }`}
+                      >
+                        総合：{col.defaultOverall ? "初期ON" : "OFF"}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+                  {col.description}
+                </p>
+
+                {col.note && (
+                  <p class="mt-2 text-xs text-[var(--hud-muted)]">{col.note}</p>
+                )}
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t border-[var(--hud-border)] pt-2.5 text-xs text-[var(--hud-muted)]">
+                <span>小数点桁数設定</span>
+                <span class="font-mono-num text-[var(--color-base-content)]">{col.decimals}</span>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Empty State -->
+    <div id="stat-empty-state" aria-live="polite" class="hud-panel mt-4 hidden p-8 text-center">
+      <p class="text-sm font-bold text-[var(--color-base-content)]">
+        条件に一致する項目が見つかりませんでした
+      </p>
+      <p class="mt-1 text-xs text-[var(--hud-muted)]">
+        検索キーワードを変えるか、「すべて」を選択してお試しください。
+      </p>
+    </div>
+
+    <!-- System Support Folders Info -->
+    <div class="hud-panel mt-8 p-5 sm:p-6">
+      <h3 class="text-base font-bold text-[var(--color-base-content)]">
+        設定データ・キャッシュの保存場所について
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+        アプリ内の「設定」画面の一番下にある「システム・サポート情報」から、設定ファイルや履歴ファイルが入った「設定データフォルダ」と、ログファイルが入った「キャッシュフォルダ」をワンクリックで開けます。バージョン確認や不具合相談の際にご活用ください。
+      </p>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="もし表示や動作でお困りの場合は"
+    description="「戦績が出ない」「PRIVATEとは？」など、よくある質問と解決方法を症状別にまとめています。"
+    nextHref="/faq/"
+    nextLabel="よくある質問・対処法を見る"
+    showDownload={false}
+  />
+
+  <script>
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]");
+    const searchInput = document.getElementById("stat-search-input") as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>("[data-stat-card]");
+    const countEl = document.getElementById("stat-visible-count");
+    const emptyEl = document.getElementById("stat-empty-state");
+
+    let activeFilter = "all";
+
+    function applyFilter() {
+      const query = (searchInput?.value ?? "").trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "default" && card.dataset.default === "true") ||
+          (activeFilter === "ship" && card.dataset.ship === "true") ||
+          (activeFilter === "overall" && card.dataset.overall === "true");
+
+        const haystack = card.dataset.search ?? "";
+        const matchesQuery = query === "" || haystack.includes(query);
+
+        const show = matchesFilter && matchesQuery;
+        card.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      emptyEl?.classList.toggle("hidden", visible > 0);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filterBtn ?? "all";
+        filterBtns.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener("input", applyFilter);
+  </script>
+</BaseLayout>

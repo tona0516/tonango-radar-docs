@@ -1,6 +1,7 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+dist/
+.astro/
+node_modules/
+.env
+.env.*
 .DS_Store
+npm-debug.log*

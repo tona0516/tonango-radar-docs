@@ -1,0 +1,363 @@
+---
+import CtaBanner from "../components/CtaBanner.astro";
+import Icon from "../components/Icon.astro";
+import ScreenshotFrame from "../components/ScreenshotFrame.astro";
+import { TOP_FAQ_ITEMS } from "../data/faq";
+import { LINKS, SITE } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/url";
+---
+
+<BaseLayout description={SITE.description}>
+  <!-- Hero Section -->
+  <section class="hud-grid-bg border-b border-[var(--hud-border)]">
+    <div class="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
+      <div class="max-w-3xl">
+        <div
+          class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-200)] px-3 py-1 text-xs text-[var(--hud-text-secondary)]"
+        >
+          <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[var(--color-ally)]"></span>
+          <span>Windows 11（64bit）対応・無料デスクトップアプリ</span>
+        </div>
+
+        <h1
+          class="mt-5 text-3xl font-bold leading-tight tracking-tight text-[var(--color-base-content)] sm:text-4xl lg:text-[42px]"
+        >
+          試合が始まった瞬間、敵と味方の強さが一目でわかる
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-[var(--hud-text-secondary)] sm:text-lg">
+          World of Warships の対戦が始まると自動でメンバーの戦績を読み込み、チーム戦力の差や注意すべきプレイヤーをわかりやすい色分けで表示します。
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={LINKS.download}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-[2px] bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-[var(--color-primary-content)] transition-colors hover:bg-[var(--color-primary-hover)]"
+          >
+            <Icon name="download" size={16} />
+            <span>無料ダウンロード</span>
+          </a>
+          <a
+            href={withBase("/start/")}
+            class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--hud-border-strong)] bg-[var(--color-base-200)] px-5 py-3 text-sm font-bold text-[var(--color-base-content)] transition-colors hover:border-[var(--color-primary)] hover:bg-[var(--color-base-300)]"
+          >
+            <span>3ステップの導入ガイド</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <p class="mt-3 text-xs text-[var(--hud-muted)]">
+          Game Center版・Steam版どちらも対応 / アカウント登録や追加ソフトの準備は不要
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <ScreenshotFrame
+          src="/img/main_page_mosaicked.webp"
+          width={2869}
+          height={1848}
+          alt="TonangoRadar のリアルタイム戦闘画面。味方と敵のプレイヤー戦績、自分の行のハイライト、下部のチーム平均比較バーが表示されている。"
+          caption="リアルタイム戦闘画面 — 対戦開始にあわせて自動表示"
+          eager={true}
+          accent="primary"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Core Reasons -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold text-[var(--color-primary)]">選ばれる理由</p>
+      <h2 class="mt-1.5 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+        難しい操作なしで、すぐ試合に集中できる
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <article class="hud-panel-ally p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 text-[var(--color-ally-text)]">
+          <Icon name="radar" size={18} />
+          <h3 class="text-base font-bold text-[var(--color-base-content)]">
+            試合が始まると自動で表示
+          </h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          対戦の開始を自動で検知し、待っている画面から戦績テーブルへ自動で切り替わります。試合のたびにブラウザを開いたりボタンを押す手間はありません。
+        </p>
+      </article>
+
+      <article class="hud-panel-primary p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 text-[var(--color-primary)]">
+          <Icon name="shield-check" size={18} />
+          <h3 class="text-base font-bold text-[var(--color-base-content)]">
+            登録や難しい設定は不要
+          </h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          専用のアカウント作成や、追加ソフトのインストールは一切いりません。インストーラを実行して、ゲームが入っているフォルダを1回選ぶだけで完了します。
+        </p>
+      </article>
+
+      <article class="hud-panel-gold p-5 sm:p-6">
+        <div class="flex items-center gap-2.5 text-[var(--color-accent)]">
+          <Icon name="sliders-horizontal" size={18} />
+          <h3 class="text-base font-bold text-[var(--color-base-content)]">
+            見やすさも項目も思いのまま
+          </h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          画面の左右配置・上下配置、文字の拡大率、表示する17種類の統計項目を自分の好みに合わせていつでも変更できます。試合前にサンプル画面で試せます。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Feature Bento Showcase -->
+  <section class="border-y border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold text-[var(--color-primary)]">主な機能</p>
+          <h2 class="mt-1.5 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+            勝敗を分ける情報を、ひと目でつかむ
+          </h2>
+        </div>
+        <a
+          href={withBase("/guide/")}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+        >
+          <span>画面のくわしい見かたを見る</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-12">
+        <!-- Wide Feature 1: Team Average -->
+        <article class="hud-panel flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-ally-text)]">
+              <Icon name="swords" size={16} />
+              <span>チーム戦力比較</span>
+            </div>
+            <h3 class="mt-2 text-lg font-bold text-[var(--color-base-content)]">
+              味方と敵のチーム平均をゲージで比較
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+              味方（緑）と敵（赤）の平均 PR・ダメージ・勝率・戦闘数を横棒ゲージで並べて表示。「今乗っている艦の成績」と「全艦の総合成績」の両方からチーム全体のバランスをすぐ把握できます。
+            </p>
+          </div>
+          <div class="mt-5">
+            <ScreenshotFrame
+              src="/img/team_average.webp"
+              width={2773}
+              height={188}
+              alt="味方と敵の平均値を比較するチーム平均比較バー"
+            />
+          </div>
+        </article>
+
+        <!-- Feature 2: Detail Modals -->
+        <article class="hud-panel flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
+              <Icon name="user" size={16} />
+              <span>クリックで詳細確認</span>
+            </div>
+            <h3 class="mt-2 text-lg font-bold text-[var(--color-base-content)]">
+              気になるプレイヤー・艦艇をすぐ深掘り
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+              一覧の名前をクリックすると名前のコピーや WoWS Numbers ページへのリンクを表示。艦名をクリックすると目標ダメージ目安表も確認できます。
+            </p>
+          </div>
+          <div class="mt-5">
+            <ScreenshotFrame
+              src="/img/detail_modals.webp"
+              width={808}
+              height={388}
+              alt="プレイヤー情報モーダルの表示例"
+            />
+          </div>
+        </article>
+
+        <!-- Feature 3: Sample Preview & Toolbar -->
+        <article class="hud-panel flex flex-col justify-between p-5 sm:p-6 lg:col-span-6">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
+              <Icon name="eye" size={16} />
+              <span>待機中にレイアウト調整</span>
+            </div>
+            <h3 class="mt-2 text-lg font-bold text-[var(--color-base-content)]">
+              試合前にサンプル画面で見た目をお試し
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+              戦闘待機中でもサンプルデータを表示し、左右/上下配置・コンパクト表示・拡大率（50%〜200%）・テーマを切り替えて調整できます。実際の試合が始まると自動で切り替わります。
+            </p>
+          </div>
+          <div class="mt-5 space-y-3">
+            <ScreenshotFrame
+              src="/img/display_toolbar.webp"
+              width={1130}
+              height={80}
+              alt="クイック表示ツールバーの操作ボタン群"
+            />
+            <ScreenshotFrame
+              src="/img/sample_preview.webp"
+              width={2190}
+              height={776}
+              alt="サンプルプレビュー画面の表示例"
+            />
+          </div>
+        </article>
+
+        <!-- Feature 4 & 5 Stack -->
+        <div class="flex flex-col gap-4 lg:col-span-6">
+          <article class="hud-panel flex flex-1 flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-accent)]">
+                <Icon name="history" size={16} />
+                <span>戦闘履歴</span>
+              </div>
+              <h3 class="mt-2 text-lg font-bold text-[var(--color-base-content)]">
+                過去の試合を自動で保存・いつでも再表示
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+                戦績を読み込んだ試合はPC内に自動で記録。試合が終わったあとでも、一覧から選んで当時のテーブルをそのまま見返せます。
+              </p>
+            </div>
+            <div class="mt-4">
+              <ScreenshotFrame
+                src="/img/history_list.webp"
+                width={1998}
+                height={316}
+                alt="過去の戦闘履歴一覧画面"
+              />
+            </div>
+          </article>
+
+          <article class="hud-panel flex flex-col justify-between p-5 sm:p-6">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-ally-text)]">
+                <Icon name="refresh-cw" size={16} />
+                <span>クラン戦対応・自動アップデート</span>
+              </div>
+              <h3 class="mt-2 text-lg font-bold text-[var(--color-base-content)]">
+                別サーバーの敵も自動判別、更新もワンクリック
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+                クラン戦では別リージョン（Asia / EU / NA）の敵チームも自動で判別して取得。新バージョンが出たときは設定画面からボタン1つで最新版に更新できます。
+              </p>
+            </div>
+            <div class="mt-4">
+              <ScreenshotFrame
+                src="/img/new_release.webp"
+                width={1746}
+                height={160}
+                alt="新バージョン通知バナーと今すぐ更新ボタン"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Onboarding -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold text-[var(--color-primary)]">かんたん導入</p>
+        <h2 class="mt-1.5 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+          3ステップで、すぐ使い始められます
+        </h2>
+      </div>
+      <a
+        href={withBase("/start/")}
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+      >
+        <span>画像つきの導入ガイドを見る</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="hud-panel p-5 sm:p-6">
+        <div class="font-mono-num text-xs font-bold text-[var(--color-primary)]">STEP 01</div>
+        <h3 class="mt-2 text-base font-bold text-[var(--color-base-content)]">
+          インストーラをダウンロード
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          配布ページから最新版のインストーラ（.exe）をダウンロードし、ダブルクリックしてインストールを完了します。
+        </p>
+      </div>
+
+      <div class="hud-panel p-5 sm:p-6">
+        <div class="font-mono-num text-xs font-bold text-[var(--color-primary)]">STEP 02</div>
+        <h3 class="mt-2 text-base font-bold text-[var(--color-base-content)]">
+          ゲームのフォルダを1回選択
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          初回起動時に「設定」から WorldOfWarships.exe があるフォルダを選びます（Game Center版・Steam版どちらも対応）。
+        </p>
+      </div>
+
+      <div class="hud-panel p-5 sm:p-6">
+        <div class="font-mono-num text-xs font-bold text-[var(--color-ally-text)]">STEP 03</div>
+        <h3 class="mt-2 text-base font-bold text-[var(--color-base-content)]">
+          あとは普通に試合に出るだけ
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          「戦闘待機中」になったら準備完了。あとは普段どおり出撃するだけで、試合開始と同時に戦績が表示されます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick FAQ -->
+  <section class="border-t border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold text-[var(--color-primary)]">よくある質問</p>
+          <h2 class="mt-1.5 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+            導入前によく聞かれること
+          </h2>
+        </div>
+        <a
+          href={withBase("/faq/")}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+        >
+          <span>すべてのFAQ・トラブル対応を見る</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-3 md:grid-cols-2">
+        {
+          TOP_FAQ_ITEMS.map((item) => (
+            <details class="hud-accordion hud-panel">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[var(--color-base-content)] hover:bg-[var(--color-base-300)]/60 sm:text-base">
+                <span>{item.question}</span>
+                <Icon name="chevron-down" size={16} class="hud-chevron text-[var(--hud-muted)]" />
+              </summary>
+              <div class="border-t border-[var(--hud-border)] px-5 py-4 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+                {item.summary}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="次の試合から、戦況をひと目で把握しよう"
+    description="TonangoRadar は完全無料で利用できます。導入手順を確認しながら進めたい方は「はじめかた」ページをご覧ください。"
+    nextHref="/start/"
+    nextLabel="はじめかたを見る"
+  />
+</BaseLayout>

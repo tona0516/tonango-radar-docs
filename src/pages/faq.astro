@@ -1,0 +1,209 @@
+---
+import CtaBanner from "../components/CtaBanner.astro";
+import Icon from "../components/Icon.astro";
+import { DETAIL_FAQ_ITEMS, ERROR_CODE_BANDS } from "../data/faq";
+import { LINKS } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/url";
+---
+
+<BaseLayout
+  title="困ったときは"
+  description="試合が検出されない、PRIVATE/N/A/ERROR表示の意味、エラーコード別の対処法、Discordでの問い合わせ方法をまとめています。"
+>
+  <!-- Page Header -->
+  <section class="border-b border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--hud-muted)]">
+        <span class="font-bold text-[var(--color-primary)]">GUIDE 04</span>
+        <span>/</span>
+        <span>トラブルシューティング・FAQ</span>
+      </div>
+      <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+        困ったときは（よくある質問と解決方法）
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--hud-text-secondary)] sm:text-base">
+        うまく動作しない場合や画面の見かたで迷ったときは、当てはまる症状を開いて確認してください。
+      </p>
+    </div>
+  </section>
+
+  <!-- Symptom FAQ Accordion -->
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
+      <Icon name="help-circle" size={16} />
+      <span>症状別の確認</span>
+    </div>
+    <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+      よくあるお困りごと
+    </h2>
+
+    <div class="mt-6 space-y-3">
+      {
+        DETAIL_FAQ_ITEMS.map((item) => (
+          <details class="hud-accordion hud-panel" open={item.defaultOpen}>
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[var(--color-base-content)] hover:bg-[var(--color-base-300)]/40 sm:text-base">
+              <span>{item.question}</span>
+              <Icon name="chevron-down" size={16} class="hud-chevron text-[var(--hud-muted)]" />
+            </summary>
+            <div class="border-t border-[var(--hud-border)] px-5 py-4 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+              <p class="font-bold text-[var(--color-base-content)]">{item.summary}</p>
+              <ul class="mt-3 space-y-2.5">
+                {item.details.map((detail) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                    />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+              {item.id === "not-detected" && (
+                <div class="mt-4 flex flex-wrap gap-3 border-t border-[var(--hud-border)] pt-3 text-xs">
+                  <a
+                    href={withBase("/start/")}
+                    class="inline-flex items-center gap-1 font-bold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+                  >
+                    <span>初期設定（フォルダ指定）の手順を確認する</span>
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                  <a
+                    href={LINKS.wowsReplayHelp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[var(--hud-muted)] hover:text-[var(--color-base-content)]"
+                  >
+                    <span>公式：リプレイの記録設定について</span>
+                    <Icon name="external-link" size={14} />
+                  </a>
+                </div>
+              )}
+              {item.id === "update-issue" && (
+                <div class="mt-4 border-t border-[var(--hud-border)] pt-3 text-xs">
+                  <a
+                    href={LINKS.download}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-bold text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+                  >
+                    <Icon name="download" size={14} />
+                    <span>ダウンロードページを開く</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Error Codes & Warnings (Collapsed for general user readability) -->
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+    <h2 class="sr-only">エラーコードと警告通知の対処方法</h2>
+    <details class="hud-accordion hud-panel">
+      <summary class="flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[var(--color-base-300)]/40">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-warning)]">
+            <Icon name="alert-triangle" size={15} />
+            <span>詳細リファレンス</span>
+          </div>
+          <div class="mt-1 text-sm font-bold text-[var(--color-base-content)] sm:text-base">
+            警告通知（[W...]）やエラーコード（[E...]）が表示されたときはここを開く
+          </div>
+        </div>
+        <Icon name="chevron-down" size={16} class="hud-chevron text-[var(--hud-muted)]" />
+      </summary>
+
+      <div class="space-y-6 border-t border-[var(--hud-border)] px-5 py-5">
+        <div>
+          <h3 class="text-sm font-bold text-[var(--color-base-content)]">
+            画面右上に警告通知（[W...]）が出る場合
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            一部のプレイヤーや統計データの通信が混み合っていて取得できなかったときに出ます。取得できた範囲のデータはそのまま表示され、一時的な通信混雑であれば次の試合で自動的に回復します。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-[var(--color-base-content)]">
+            待機画面にエラーメッセージ（[E...]）が出る場合
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            画面に「再試行」ボタンが出ている場合は、まずボタンを押して再試行してください。改善しない場合はエラーコードの番号帯に合わせて以下をお試しください。
+          </p>
+
+          <div class="mt-3 overflow-x-auto rounded-[2px] border border-[var(--hud-border)]">
+            <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)] text-xs text-[var(--hud-muted)]">
+                  <th class="px-4 py-2.5 font-bold">コード帯</th>
+                  <th class="px-4 py-2.5 font-bold">主な原因</th>
+                  <th class="px-4 py-2.5 font-bold">対処方法</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--hud-border)]">
+                {
+                  ERROR_CODE_BANDS.map((band) => (
+                    <tr class="bg-[var(--color-base-200)]">
+                      <td class="font-mono-num whitespace-nowrap px-4 py-3 text-xs font-bold text-[var(--color-warning)]">
+                        {band.range}
+                      </td>
+                      <td class="px-4 py-3 text-xs leading-relaxed text-[var(--hud-text-secondary)]">
+                        {band.cause}
+                      </td>
+                      <td class="px-4 py-3 text-xs leading-relaxed text-[var(--color-base-content)]">
+                        {band.action}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Discord Support -->
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+    <div class="hud-panel-gold p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-accent)]">
+            <Icon name="message-circle" size={16} />
+            <span>開発者への直接サポート</span>
+          </div>
+          <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+            解決しないときは Discord からお気軽にご連絡ください
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            不具合の報告や使い方の質問など、何でもお受けしています。設定画面の一番下にある「システム・サポート情報」＞「キャッシュフォルダ」の中のログファイルや、画面に出たエラーコード（[E...]）を添えていただくと調査がスムーズです。
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a
+            href={LINKS.discord}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--color-accent)]/60 bg-[var(--color-accent-bg)] px-5 py-3 text-sm font-bold text-[var(--color-base-content)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/20"
+          >
+            <Icon name="message-circle" size={16} />
+            <span>Discord で DM を送る</span>
+            <Icon name="external-link" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="トップページに戻る"
+    description="TonangoRadar の主な特徴や導入ステップをもう一度確認したい場合はこちら。"
+    nextHref="/"
+    nextLabel="ホームに戻る"
+  />
+</BaseLayout>

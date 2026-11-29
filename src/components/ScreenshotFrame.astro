@@ -1,0 +1,60 @@
+---
+import { withBase } from "../utils/url";
+
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+  eager?: boolean;
+  class?: string;
+  accent?: "default" | "primary" | "ally" | "enemy" | "gold";
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  caption,
+  eager = false,
+  class: className = "",
+  accent = "default",
+} = Astro.props;
+
+const panelClass = {
+  default: "hud-panel",
+  primary: "hud-panel-primary",
+  ally: "hud-panel-ally",
+  enemy: "hud-panel-enemy",
+  gold: "hud-panel-gold",
+}[accent];
+---
+
+<figure class={`overflow-hidden ${panelClass} ${className}`}>
+  {
+    caption && (
+      <figcaption class="flex items-center justify-between border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/60 px-3.5 py-2 text-xs text-[var(--hud-muted)]">
+        <span class="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]"
+          />
+          <span>{caption}</span>
+        </span>
+      </figcaption>
+    )
+  }
+  <div class="bg-[var(--color-base-100)] p-1.5 sm:p-2">
+    <img
+      src={withBase(src)}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding={eager ? "sync" : "async"}
+      class="block h-auto w-full rounded-[2px]"
+    />
+  </div>
+</figure>
