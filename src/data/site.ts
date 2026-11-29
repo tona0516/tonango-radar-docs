@@ -31,7 +31,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     label: "つかいかた",
     href: "/guide/",
-    description: "画面の見かた・ツールバー・戦闘履歴",
+    description: "基本操作・ツールバー・戦闘履歴",
   },
   {
     label: "見かた・設定",

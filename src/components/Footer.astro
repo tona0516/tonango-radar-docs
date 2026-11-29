@@ -16,10 +16,10 @@ import { withBase } from "../utils/url";
           <img
             src={withBase("/img/appicon.webp")}
             alt=""
-            width="28"
-            height="28"
+            width="512"
+            height="512"
             loading="lazy"
-            class="h-7 w-7 rounded-[3px] border border-[var(--hud-border-strong)] object-cover"
+            class="h-7 w-7 rounded-[2px] border border-[var(--hud-border-strong)] object-cover"
           />
           <span class="text-base font-bold">{SITE.name}</span>
         </a>
@@ -67,7 +67,8 @@ import { withBase } from "../utils/url";
               class="inline-flex items-center gap-1.5 text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
             >
               <Icon name="download" size={14} />
-              <span>ダウンロードページ（Google Drive）</span>
+              <span>無料ダウンロード（Google Drive）</span>
+              <span class="sr-only">（新しいタブで開きます）</span>
             </a>
           </li>
           <li>
@@ -79,6 +80,7 @@ import { withBase } from "../utils/url";
             >
               <Icon name="message-circle" size={14} />
               <span>Discord で問い合わせる</span>
+              <span class="sr-only">（新しいタブで開きます）</span>
             </a>
           </li>
           <li>
@@ -90,6 +92,7 @@ import { withBase } from "../utils/url";
             >
               <Icon name="external-link" size={14} />
               <span>World of Warships 公式</span>
+              <span class="sr-only">（新しいタブで開きます）</span>
             </a>
           </li>
           <li>
@@ -101,6 +104,7 @@ import { withBase } from "../utils/url";
             >
               <Icon name="external-link" size={14} />
               <span>WoWS Stats &amp; Numbers</span>
+              <span class="sr-only">（新しいタブで開きます）</span>
             </a>
           </li>
         </ul>

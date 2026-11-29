@@ -9,6 +9,7 @@ import {
 } from "../data/reference";
 import { LINKS } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/url";
 
 const totalCount = STAT_COLUMNS.length;
 const defaultCount = STAT_COLUMNS.filter((c) => c.defaultShown).length;
@@ -23,11 +24,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
   <!-- Page Header -->
   <section class="border-b border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--hud-muted)]">
-        <span class="font-bold text-[var(--color-primary)]">GUIDE 03</span>
-        <span>/</span>
-        <span>色のルール・統計項目リファレンス</span>
-      </div>
+      <p class="text-xs text-[var(--hud-muted)]">色のルール・統計項目リファレンス</p>
       <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
         見かた・設定
       </h1>
@@ -40,15 +37,10 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
   <!-- Section 1: Rating Colors -->
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-      <div>
-        <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
-          <Icon name="palette" size={16} />
-          <span>8段階レーティングカラー</span>
-        </div>
-        <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-          数値の「色」で、プレイヤーの実力がすぐわかる
-        </h2>
-      </div>
+      <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+        <Icon name="palette" size={18} class="text-[var(--color-primary)]" />
+        <span>数値の「色」で、プレイヤーの実力がすぐわかる</span>
+      </h2>
       <a
         href={LINKS.wowsPr}
         target="_blank"
@@ -56,37 +48,49 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
       >
         <span>Personal Rating（PR）の計算基準（WoWS Numbers）</span>
+        <span class="sr-only">（新しいタブで開きます）</span>
         <Icon name="external-link" size={14} />
       </a>
     </div>
 
     <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-      PR・勝率・艦ごとの平均ダメージは、値が基準以上になると次の8段階で色分けされます。設定でプレイヤー名の文字色タイプに「艦成績のPR」または「総合成績のPR」を選んでいる場合は、プレイヤー名にも同じ色が適用されます。実際の画面では、選択中のテーマ（DARK / LIGHT）に合わせて見やすい明るさに自動調整されます。
+      PR・勝率・艦ごとの平均ダメージは、値に応じて次の8段階で色分けされます。設定でプレイヤー名の文字色タイプに「艦成績のPR」または「総合成績のPR」を選んでいる場合は、プレイヤー名にも同じ色が適用されます。実際の画面では、選択中のテーマ（DARK / LIGHT）に合わせて見やすい明るさに自動調整されます。
     </p>
 
     <!-- Visual Rating Scale Bar -->
-    <div class="mt-5 overflow-hidden rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-200)] p-3">
+    <div
+      aria-hidden="true"
+      class="mt-5 overflow-hidden rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-200)] p-3"
+    >
       <div class="grid h-2.5 grid-cols-8 gap-1">
         {
           [...RATING_TIERS].reverse().map((tier) => (
             <div
               title={`${tier.name} (${tier.labelJa})`}
               style={`background-color: ${tier.darkDisplayColor};`}
-              class="rounded-[1px]"
+              class="rounded-[2px]"
             />
           ))
         }
       </div>
-      <div class="mt-2 flex justify-between text-[11px] text-[var(--hud-muted)]">
-        <span>成長中（赤）</span>
-        <span>標準（黄）</span>
-        <span>優秀（青緑）</span>
-        <span>超上級（濃紫）</span>
+      <div class="mt-2 grid grid-cols-8 gap-1 text-[11px] text-[var(--hud-muted)]">
+        <span class="whitespace-nowrap text-left">成長中</span>
+        <span></span>
+        <span class="whitespace-nowrap text-center">標準</span>
+        <span></span>
+        <span class="whitespace-nowrap text-center">優秀</span>
+        <span class="col-span-2"></span>
+        <span class="whitespace-nowrap text-right">超上級</span>
       </div>
     </div>
 
     <!-- Rating Table -->
-    <div class="hud-panel mt-4 overflow-x-auto">
+    <div
+      tabindex="0"
+      role="region"
+      aria-label="8段階レーティング基準表"
+      class="hud-panel mt-4 overflow-x-auto"
+    >
       <table class="w-full min-w-[540px] border-collapse text-left text-sm">
         <thead>
           <tr class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/70 text-xs text-[var(--hud-muted)]">
@@ -157,7 +161,10 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         <!-- Ship Type Ratio -->
         <div class="hud-panel p-5">
           <h3 class="text-sm font-bold text-[var(--color-base-content)]">艦種比バーチャート</h3>
-          <div class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]">
+          <div
+            aria-hidden="true"
+            class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]"
+          >
             {
               SHIP_TYPE_COLORS.map((item) => (
                 <div
@@ -174,7 +181,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
                   <span
                     aria-hidden="true"
                     style={`background-color: ${item.color};`}
-                    class="inline-block h-2.5 w-2.5 rounded-[1px]"
+                    class="inline-block h-2.5 w-2.5 rounded-[2px] ring-1 ring-white/20"
                   />
                   <span>{item.label}</span>
                 </li>
@@ -186,7 +193,10 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         <!-- Tier Band Ratio -->
         <div class="hud-panel p-5">
           <h3 class="text-sm font-bold text-[var(--color-base-content)]">Tier帯比バーチャート</h3>
-          <div class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]">
+          <div
+            aria-hidden="true"
+            class="mt-3 flex h-3 w-full overflow-hidden rounded-[2px] border border-[var(--hud-border)]"
+          >
             {
               TIER_BAND_COLORS.map((item) => (
                 <div
@@ -203,7 +213,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
                   <span
                     aria-hidden="true"
                     style={`background-color: ${item.color};`}
-                    class="inline-block h-2.5 w-2.5 rounded-[1px]"
+                    class="inline-block h-2.5 w-2.5 rounded-[2px] ring-1 ring-white/20"
                   />
                   <span>{item.label}</span>
                 </li>
@@ -219,15 +229,14 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
       <div>
-        <p class="text-xs font-bold text-[var(--color-primary)]">全17種類の表示項目</p>
-        <h2 class="mt-1 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-          テーブルに表示できる統計項目リファレンス
+        <h2 class="text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+          テーブルに表示できる全17種類の統計項目
         </h2>
         <p class="mt-2 text-sm text-[var(--hud-text-secondary)]">
           「艦成績（今乗っている艦）」と「総合成績（アカウント全体）」それぞれで項目を自由に組み合わせられます。
         </p>
       </div>
-      <div aria-live="polite" class="font-mono-num text-xs text-[var(--hud-muted)]">
+      <div aria-live="polite" aria-atomic="true" class="font-mono-num text-xs text-[var(--hud-muted)]">
         表示中：<span id="stat-visible-count" class="font-bold text-[var(--color-base-content)]">{totalCount}</span> / {totalCount} 項目
       </div>
     </div>
@@ -287,7 +296,9 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
     <div id="stat-columns-grid" class="mt-4 grid gap-3 md:grid-cols-2">
       {
         STAT_COLUMNS.map((col) => {
-          const searchHaystack = `${col.name} ${col.shortName} ${col.description} ${col.note ?? ""}`.toLowerCase();
+          const searchHaystack = `${col.name} ${col.shortName} ${col.description} ${col.note ?? ""}`
+            .normalize("NFKC")
+            .toLowerCase();
           return (
             <article
               data-stat-card
@@ -310,11 +321,11 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
                       <span
                         class={`rounded-[2px] border px-2 py-0.5 ${
                           col.defaultShip
-                            ? "border-[var(--color-ally)]/40 bg-[var(--color-ally-surface)] font-bold text-[var(--color-ally-text)]"
+                            ? "border-[var(--color-primary)]/40 bg-[var(--color-primary)]/15 font-bold text-[var(--color-primary-hover)]"
                             : "border-[var(--hud-border)] bg-[var(--color-base-100)] font-normal text-[var(--hud-muted)]"
                         }`}
                       >
-                        艦：{col.defaultShip ? "初期ON" : "OFF"}
+                        艦：{col.defaultShip ? "初期ON" : "初期OFF"}
                       </span>
                     )}
                     {col.supportsOverall && (
@@ -325,7 +336,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
                             : "border-[var(--hud-border)] bg-[var(--color-base-100)] font-normal text-[var(--hud-muted)]"
                         }`}
                       >
-                        総合：{col.defaultOverall ? "初期ON" : "OFF"}
+                        総合：{col.defaultOverall ? "初期ON" : "初期OFF"}
                       </span>
                     )}
                   </div>
@@ -340,7 +351,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
                 )}
               </div>
 
-              <div class="mt-4 flex items-center justify-between border-t border-[var(--hud-border)] pt-2.5 text-xs text-[var(--hud-muted)]">
+              <div class="mt-3 flex items-center justify-between border-t border-[var(--hud-border)]/70 pt-2 text-xs text-[var(--hud-muted)]">
                 <span>小数点の桁数</span>
                 <span class="font-mono-num text-[var(--color-base-content)]">{col.decimals}</span>
               </div>
@@ -356,18 +367,38 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         条件に一致する項目が見つかりませんでした
       </p>
       <p class="mt-1 text-xs text-[var(--hud-muted)]">
-        検索キーワードを変えるか、「すべて」を選択してお試しください。
+        検索キーワードを変えるか、絞り込みをリセットしてお試しください。
       </p>
+      <button
+        id="stat-reset-btn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--hud-border-strong)] bg-[var(--color-base-300)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-base-content)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+      >
+        絞り込みをリセット
+      </button>
     </div>
+  </section>
 
-    <!-- System Support Folders Info -->
-    <div class="hud-panel mt-8 p-5 sm:p-6">
-      <h3 class="text-base font-bold text-[var(--color-base-content)]">
-        設定データ・キャッシュの保存場所について
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-        アプリの「設定」画面の一番下に「システム・サポート情報」があります。ここから、設定や履歴が入った「設定データフォルダ」と、ログが入った「キャッシュフォルダ」をすぐ開けます。バージョンの確認や不具合の相談に使えます。
-      </p>
+  <!-- Section 4: System Support Folders Info -->
+  <section class="border-t border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div class="max-w-3xl">
+        <h2 class="text-lg font-bold text-[var(--color-base-content)] sm:text-xl">
+          設定データ・キャッシュの保存場所について
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+          アプリの「設定」画面の最下部に「システム・サポート情報」があります。ここから、設定や履歴が入った「設定データフォルダ」と、ログが入った「キャッシュフォルダ」をすぐ開けます。動作に問題が起きて開発者へ問い合わせる際にも役立ちます。
+        </p>
+        <div class="mt-4">
+          <a
+            href={withBase("/faq/#discord-support")}
+            class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-hover)]"
+          >
+            <span>問い合わせ方法とログの案内を見る</span>
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -385,11 +416,12 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
     const cards = document.querySelectorAll<HTMLElement>("[data-stat-card]");
     const countEl = document.getElementById("stat-visible-count");
     const emptyEl = document.getElementById("stat-empty-state");
+    const resetBtn = document.getElementById("stat-reset-btn");
 
     let activeFilter = "all";
 
     function applyFilter() {
-      const query = (searchInput?.value ?? "").trim().toLowerCase();
+      const query = (searchInput?.value ?? "").normalize("NFKC").trim().toLowerCase();
       let visible = 0;
 
       cards.forEach((card) => {
@@ -399,7 +431,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
           (activeFilter === "ship" && card.dataset.ship === "true") ||
           (activeFilter === "overall" && card.dataset.overall === "true");
 
-        const haystack = card.dataset.search ?? "";
+        const haystack = (card.dataset.search ?? "").normalize("NFKC");
         const matchesQuery = query === "" || haystack.includes(query);
 
         const show = matchesFilter && matchesQuery;
@@ -422,5 +454,15 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
     });
 
     searchInput?.addEventListener("input", applyFilter);
+
+    resetBtn?.addEventListener("click", () => {
+      activeFilter = "all";
+      if (searchInput) searchInput.value = "";
+      filterBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filterBtn === "all"));
+      });
+      applyFilter();
+      searchInput?.focus();
+    });
   </script>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import Icon from "../components/Icon.astro";
+import { NAV_ITEMS } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withBase } from "../utils/url";
 ---
@@ -9,36 +10,52 @@ import { withBase } from "../utils/url";
   description="お探しのページは移動または削除された可能性があります。TonangoRadar 公式サイトのトップページや各ガイドページから目的の情報をお探しください。"
   noindex={true}
 >
-  <section class="hud-grid-bg mx-auto flex max-w-4xl flex-col items-start px-4 py-20 sm:px-6 sm:py-28">
-    <div class="hud-panel-primary w-full p-6 sm:p-10">
-      <div class="font-mono-num text-xs font-bold text-[var(--color-primary)]">STATUS 404</div>
-      <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
-        ページが見つかりませんでした
-      </h1>
-      <p class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--hud-text-secondary)] sm:text-base">
-        お探しのページは移動したか、削除された可能性があります。下のボタンからホームまたは各ガイドへお戻りください。
-      </p>
+  <section class="hud-grid-bg">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="hud-panel-primary p-6 sm:p-10">
+        <div class="font-mono-num text-xs text-[var(--hud-muted)]">404</div>
+        <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
+          ページが見つかりませんでした
+        </h1>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--hud-text-secondary)] sm:text-base">
+          お探しのページは移動したか、削除された可能性があります。ホームまたは各ガイドページからお探しください。
+        </p>
 
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a
-          href={withBase("/")}
-          class="inline-flex items-center gap-2 rounded-[2px] bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary-content)] transition-colors hover:bg-[var(--color-primary-hover)]"
-        >
-          <span>ホームに戻る</span>
-          <Icon name="arrow-right" size={16} />
-        </a>
-        <a
-          href={withBase("/start/")}
-          class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--hud-border-strong)] bg-[var(--color-base-300)] px-4 py-2.5 text-sm font-bold text-[var(--color-base-content)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
-        >
-          <span>はじめかた</span>
-        </a>
-        <a
-          href={withBase("/faq/")}
-          class="inline-flex items-center gap-2 rounded-[2px] border border-[var(--hud-border-strong)] bg-[var(--color-base-300)] px-4 py-2.5 text-sm font-bold text-[var(--color-base-content)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
-        >
-          <span>困ったときは</span>
-        </a>
+        <div class="mt-7">
+          <a
+            href={withBase("/")}
+            class="inline-flex items-center gap-2 rounded-[2px] bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary-content)] transition-colors hover:bg-[var(--color-primary-hover)]"
+          >
+            <span>ホームに戻る</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="mt-8 border-t border-[var(--hud-border)] pt-6">
+          <h2 class="text-xs font-bold text-[var(--hud-muted)]">各ガイドページ</h2>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            {
+              NAV_ITEMS.map((item) => (
+                <a
+                  href={withBase(item.href)}
+                  class="group flex items-center justify-between gap-3 rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] px-4 py-3 transition-colors hover:border-[var(--color-primary)]"
+                >
+                  <div>
+                    <div class="text-sm font-bold text-[var(--color-base-content)] group-hover:text-[var(--color-primary-hover)]">
+                      {item.label}
+                    </div>
+                    <div class="mt-0.5 text-xs text-[var(--hud-muted)]">{item.description}</div>
+                  </div>
+                  <Icon
+                    name="arrow-right"
+                    size={15}
+                    class="text-[var(--hud-muted)] group-hover:text-[var(--color-primary)]"
+                  />
+                </a>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </section>

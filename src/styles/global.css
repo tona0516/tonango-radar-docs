@@ -33,14 +33,12 @@
   --color-enemy-text: #fca5a5;
 
   /* Semantic Status */
-  --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
-  /* Hairlines & Grids */
+  /* Hairlines */
   --hud-border: #223244;
   --hud-border-strong: #334b63;
-  --hud-grid-line: rgba(148, 163, 184, 0.14);
 }
 
 html {
@@ -77,21 +75,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
 @layer components {
   /* Tactical HUD Surfaces (2px sharp radius matching app) */
   .hud-panel {
     background-color: var(--color-base-200);
     border: 1px solid var(--hud-border);
-    border-radius: 2px;
-  }
-
-  .hud-panel-elevated {
-    background-color: var(--color-base-300);
-    border: 1px solid var(--hud-border-strong);
     border-radius: 2px;
   }
 
@@ -209,6 +197,14 @@ body {
     border-color: var(--color-primary);
     background-color: var(--color-primary);
     color: var(--color-primary-content);
+  }
+
+  .hud-hotspot-zone {
+    border: 1.5px solid var(--color-primary);
+    background-color: rgba(14, 165, 233, 0.12);
+    border-radius: 2px;
+    pointer-events: none;
+    transition: opacity 150ms ease;
   }
 
   /* Subtle tactical chart grid background */

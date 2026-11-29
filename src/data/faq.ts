@@ -3,7 +3,6 @@ export interface FaqItem {
   question: string;
   summary: string;
   details: readonly string[];
-  defaultOpen?: boolean;
 }
 
 export const TOP_FAQ_ITEMS: readonly FaqItem[] = [
@@ -24,7 +23,7 @@ export const TOP_FAQ_ITEMS: readonly FaqItem[] = [
     id: "safety",
     question: "ゲームファイルを書き換えたり、規約違反になりませんか？",
     summary:
-      "ゲーム本体のファイルを書き換えたり改造したりすることはありません。ゲーム標準のリプレイ情報と、公式の公開戦績データだけを参照して動く外部アプリです。",
+      "ゲームファイルへの干渉や改変を行わず、公式の公開戦績データと標準リプレイ情報のみを参照する外部ツールです。最終的な利用判断はゲーム公式の利用規約もあわせてご確認ください。",
     details: [],
   },
   {
@@ -38,7 +37,7 @@ export const TOP_FAQ_ITEMS: readonly FaqItem[] = [
     id: "steam",
     question: "Steam版の World of Warships でも使えますか？",
     summary:
-      "はい、Game Center版と Steam版の両方に対応しています。どちらも同じ手順でフォルダを指定できます。",
+      "はい、Game Center 版と Steam 版の両方に対応しています。どちらも同じ手順でフォルダを指定できます。",
     details: [],
   },
   {
@@ -55,19 +54,17 @@ export const DETAIL_FAQ_ITEMS: readonly FaqItem[] = [
     id: "smartscreen",
     question: "インストール時に「Windows によって PC が保護されました」と表示されます",
     summary: "個人開発の無料アプリのため表示される、Windows 標準の確認画面です。",
-    defaultOpen: true,
     details: [
       "画面内の「詳細情報」をクリックすると「実行」ボタンが表示されます。そのまま「実行」をクリックしてインストールを進めてください。",
-      "必ず本サイトの「無料ダウンロード」リンク（公式 Google Drive）から取得したインストーラをご利用ください。",
+      "必ず本サイトの「無料ダウンロード（Google Drive）」リンクから取得したインストーラをご利用ください。",
     ],
   },
   {
     id: "not-detected",
     question: "試合が始まっても「戦闘待機中」のまま画面が切り替わりません",
     summary: "まずは以下の3点を順番に確認してください。",
-    defaultOpen: true,
     details: [
-      "左メニューの「設定」＞「ゲームクライアントパス設定」を開き、WorldOfWarships.exe があるフォルダを選んでいるか確かめてください。Game Center版・Steam版どちらも手順は同じです。",
+      "左メニューの「設定」＞「ゲームクライアントパス設定」を開き、WorldOfWarships.exe があるフォルダを選んでいるか確かめてください。Game Center 版・Steam 版どちらも手順は同じです。",
       "「設定」＞「全体設定」で、実際にプレイしているサーバー（Asia / EU / NA）が選ばれているか確認してください。",
       "他の Mod や設定で「リプレイの記録」を無効にしていないか確認してください。TonangoRadar は replays フォルダに出力されるリプレイ情報をもとに、試合の開始を検知します。",
     ],
@@ -76,7 +73,6 @@ export const DETAIL_FAQ_ITEMS: readonly FaqItem[] = [
     id: "status-labels",
     question: "戦績の欄に「PRIVATE」「N/A」「ERROR」と表示されます",
     summary: "それぞれデータの状態を表しており、アプリの故障ではありません。",
-    defaultOpen: true,
     details: [
       "PRIVATE：そのプレイヤーが Wargaming 公式設定で戦績を非公開にしているため取得できません。",
       "N/A：その艦での対人戦（PvP）が 0 戦、または対人戦の記録がない場合に表示されます。期待値データが登録されていない新しい艦などで、PR が N/A になることもあります。",
@@ -105,7 +101,7 @@ export const DETAIL_FAQ_ITEMS: readonly FaqItem[] = [
     question: "アプリ内の自動アップデートが失敗した、または手動で入れ直したい",
     summary: "配布ページから最新インストーラをダウンロードして上書きできます。",
     details: [
-      "設定画面上部の案内にある「ダウンロードページを開く」または本サイトの「無料ダウンロード」から最新のインストーラを取得し、そのまま実行して上書きインストールしてください。",
+      "設定画面上部の案内にある「ダウンロードページを開く」または本サイトの「無料ダウンロード（Google Drive）」から最新のインストーラを取得し、そのまま実行して上書きインストールしてください。",
     ],
   },
 ];

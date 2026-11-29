@@ -13,6 +13,12 @@ interface Hotspot {
   tips: string;
   xPercent: number;
   yPercent: number;
+  zone: {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  };
 }
 
 const hotspots: readonly Hotspot[] = [
@@ -23,8 +29,9 @@ const hotspots: readonly Hotspot[] = [
     description:
       "「戦闘」「履歴」「設定」の3つの画面をいつでも切り替えられます。一番下の「更新」ボタン、またはキーボードの F5 キーで画面を再読み込みできます。",
     tips: "「設定」に赤い丸印が付いているときは、新しいバージョンの通知か、ゲームフォルダの設定確認が必要です。",
-    xPercent: 1.7,
-    yPercent: 13,
+    xPercent: 1.9,
+    yPercent: 24,
+    zone: { left: 0.1, top: 3.7, width: 3.7, height: 95.9 },
   },
   {
     id: 2,
@@ -34,7 +41,8 @@ const hotspots: readonly Hotspot[] = [
       "左側にはマップ名・戦闘ルール・自艦名・開始時刻を表示します。右側では配置・平均バーの位置・枠線・K単位省略・高密度・倍率・テーマを、試合中でもワンクリックで切り替えられます。",
     tips: "読み込み中は左側に「戦績データ解析中...」の案内が出ます。",
     xPercent: 52,
-    yPercent: 1.9,
+    yPercent: 1.8,
+    zone: { left: 3.9, top: 0.2, width: 95.8, height: 3.3 },
   },
   {
     id: 3,
@@ -45,6 +53,7 @@ const hotspots: readonly Hotspot[] = [
     tips: "プレイヤー名や艦名をクリックすると詳細ウィンドウが開きます。",
     xPercent: 20,
     yPercent: 17.1,
+    zone: { left: 3.9, top: 15.6, width: 95.6, height: 2.95 },
   },
   {
     id: 4,
@@ -55,6 +64,7 @@ const hotspots: readonly Hotspot[] = [
     tips: "プレイヤー名の左に国旗を表示したり、クラン戦で別サーバーの敵チームを自動判別したりできます。",
     xPercent: 58,
     yPercent: 35,
+    zone: { left: 3.9, top: 4.5, width: 95.6, height: 83.4 },
   },
   {
     id: 5,
@@ -63,12 +73,13 @@ const hotspots: readonly Hotspot[] = [
     description:
       "PR・ダメージ・勝率・戦闘数の4項目について、味方（緑）と敵（赤）の平均値と差をゲージで比較します。今乗っている艦の成績と総合成績の両方を並べて見比べられます。",
     tips: "ツールバーの「平均 上 / 下」ボタンで、テーブルの上と下の好きな位置へ移動できます。",
-    xPercent: 48,
-    yPercent: 94.5,
+    xPercent: 30.8,
+    yPercent: 93.6,
+    zone: { left: 3.9, top: 88.9, width: 95.6, height: 9.5 },
   },
 ];
 
-const toolbarControls = [
+const layoutControls = [
   {
     name: "左右 / 上下",
     value: "初期値: 左右",
@@ -85,14 +96,17 @@ const toolbarControls = [
     desc: "表のマス目ごとに区切り線を表示して見やすくします。",
   },
   {
-    name: "K単位",
-    value: "ON / OFF",
-    desc: "ダメージ・最大ダメージ・戦闘数のうち、1,000 以上の数字を K / M / G 表記で省略します。",
-  },
-  {
     name: "高密度",
     value: "ON / OFF",
     desc: "列の幅や余白を詰め、見出しも短い表記（「ダメ」「戦数」など）にして1画面により多く収めます。",
+  },
+];
+
+const formatControls = [
+  {
+    name: "K単位",
+    value: "ON / OFF",
+    desc: "ダメージ・最大ダメージ・戦闘数のうち、1,000 以上の数字を K / M / G 表記で省略します。",
   },
   {
     name: "倍率",
@@ -114,11 +128,7 @@ const toolbarControls = [
   <!-- Page Header -->
   <section class="border-b border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--hud-muted)]">
-        <span class="font-bold text-[var(--color-primary)]">GUIDE 02</span>
-        <span>/</span>
-        <span>基本操作・カスタマイズ</span>
-      </div>
+      <p class="text-xs text-[var(--hud-muted)]">基本操作・カスタマイズ</p>
       <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
         つかいかた
       </h1>
@@ -131,19 +141,16 @@ const toolbarControls = [
   <!-- Interactive Screen Guide -->
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-      <div>
-        <p class="text-xs font-bold text-[var(--color-primary)]">画面マップ</p>
-        <h2 class="mt-1 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-          番号をクリックして、画面の役割をチェック
-        </h2>
-      </div>
+      <h2 class="text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+        番号を選んで、画面の役割をチェック
+      </h2>
       <p class="text-xs text-[var(--hud-muted)]">
         画像内の番号ピン、または下の番号ボタンから選べます
       </p>
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start">
-      <!-- Image with Hotspot Pins -->
+      <!-- Image with Hotspot Zones & Pins -->
       <div class="lg:col-span-8">
         <div class="hud-panel-primary">
           <div class="bg-[var(--color-base-100)] p-3 sm:p-4">
@@ -157,6 +164,16 @@ const toolbarControls = [
               />
               {
                 hotspots.map((spot) => (
+                  <div
+                    aria-hidden="true"
+                    data-hotspot-zone={spot.id}
+                    style={`left: ${spot.zone.left}%; top: ${spot.zone.top}%; width: ${spot.zone.width}%; height: ${spot.zone.height}%;`}
+                    class={`hud-hotspot-zone absolute ${spot.id === 1 ? "opacity-100" : "opacity-0"}`}
+                  />
+                ))
+              }
+              {
+                hotspots.map((spot) => (
                   <button
                     type="button"
                     data-hotspot-pin={spot.id}
@@ -164,7 +181,7 @@ const toolbarControls = [
                     aria-label={`${spot.id}. ${spot.title}`}
                     aria-pressed={spot.id === 1 ? "true" : "false"}
                     style={`left: ${spot.xPercent}%; top: ${spot.yPercent}%;`}
-                    class="hud-hotspot-pin font-mono-num absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-bold shadow-md sm:h-8 sm:w-8 sm:text-xs"
+                    class="hud-hotspot-pin font-mono-num absolute z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-bold shadow-md sm:h-8 sm:w-8 sm:text-xs"
                   >
                     {spot.id}
                   </button>
@@ -187,6 +204,7 @@ const toolbarControls = [
                 type="button"
                 data-hotspot-btn={spot.id}
                 aria-controls="hotspot-detail-panel"
+                aria-label={`${spot.id}. ${spot.title}`}
                 aria-pressed={spot.id === 1 ? "true" : "false"}
                 class="hud-hotspot-btn font-mono-num py-2 text-xs font-bold"
               >
@@ -196,7 +214,7 @@ const toolbarControls = [
           }
         </div>
 
-        <div id="hotspot-detail-panel" aria-live="polite" class="hud-panel-primary p-5">
+        <div id="hotspot-detail-panel" aria-live="polite" class="hud-panel-primary p-5 lg:min-h-[260px]">
           {
             hotspots.map((spot) => (
               <div
@@ -205,7 +223,7 @@ const toolbarControls = [
               >
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono-num text-xs font-bold text-[var(--color-primary)]">
-                    AREA 0{spot.id}
+                    0{spot.id}
                   </span>
                   <span class="rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-300)] px-2 py-0.5 text-xs text-[var(--hud-text-secondary)]">
                     {spot.badge}
@@ -227,7 +245,7 @@ const toolbarControls = [
         </div>
 
         <div class="hud-panel p-4">
-          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-ally-text)]">
+          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
             <Icon name="radar" size={15} />
             <span>試合の検知について</span>
           </div>
@@ -244,27 +262,33 @@ const toolbarControls = [
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-5">
-          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
-            <Icon name="eye" size={16} />
-            <span>試合前の事前調整</span>
-          </div>
-          <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-            待機中に「サンプル表示」で見た目をお試し
+          <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+            <Icon name="eye" size={18} class="text-[var(--color-primary)]" />
+            <span>待機中に「サンプル表示」で見た目をお試し</span>
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
             「戦闘待機中」の上部にある「サンプル表示で調整」をクリックすると、味方3隻・敵3隻のお試しデータが表示されます。
           </p>
-          <ul class="mt-4 space-y-2 text-sm text-[var(--hud-text-secondary)]">
-            <li class="flex items-start gap-2">
-              <Icon name="check" size={16} class="mt-1 text-[var(--color-ally)]" />
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--hud-text-secondary)]">
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
               <span>試合を始める前に、文字の大きさや表示項目を落ち着いて調整できます</span>
             </li>
-            <li class="flex items-start gap-2">
-              <Icon name="check" size={16} class="mt-1 text-[var(--color-ally)]" />
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
               <span>調整中に実際の試合が始まると、自動で本番画面へ切り替わります</span>
             </li>
-            <li class="flex items-start gap-2">
-              <Icon name="check" size={16} class="mt-1 text-[var(--color-ally)]" />
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
               <span>右上の「終了」ボタンを押すと待機画面に戻ります</span>
             </li>
           </ul>
@@ -285,12 +309,9 @@ const toolbarControls = [
 
   <!-- Quick Display Toolbar -->
   <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
-      <Icon name="sliders-horizontal" size={16} />
-      <span>クイック表示ツールバー</span>
-    </div>
-    <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-      ツールバーの7つの操作
+    <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+      <Icon name="sliders-horizontal" size={18} class="text-[var(--color-primary)]" />
+      <span>ツールバーの7つの操作</span>
     </h2>
     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--hud-text-secondary)]">
       待機中・戦闘中・履歴表示のどの画面からでも、上部のツールバーでその場ですぐ見た目を切り替えられます。
@@ -302,146 +323,264 @@ const toolbarControls = [
         width={1130}
         height={80}
         alt="クイック表示ツールバー"
+        scrollableOnMobile={true}
       />
     </div>
 
-    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        toolbarControls.map((ctrl) => (
-          <div class="hud-panel p-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[var(--color-base-content)]">{ctrl.name}</h3>
-              <span class="font-mono-num rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] px-2 py-0.5 text-[11px] text-[var(--hud-muted)]">
-                {ctrl.value}
-              </span>
-            </div>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--hud-text-secondary)]">{ctrl.desc}</p>
-          </div>
-        ))
-      }
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <div class="hud-panel flex flex-col">
+        <div class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/60 px-5 py-3 text-xs font-bold text-[var(--color-base-content)]">
+          配置・密度
+        </div>
+        <dl class="divide-y divide-[var(--hud-border)]">
+          {
+            layoutControls.map((ctrl) => (
+              <div class="px-5 py-4">
+                <dt class="flex items-center justify-between gap-2 text-sm font-bold text-[var(--color-base-content)]">
+                  <span>{ctrl.name}</span>
+                  <span class="font-mono-num rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] px-2 py-0.5 text-[11px] font-normal text-[var(--hud-muted)]">
+                    {ctrl.value}
+                  </span>
+                </dt>
+                <dd class="mt-1.5 text-xs leading-relaxed text-[var(--hud-text-secondary)]">
+                  {ctrl.desc}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="hud-panel flex flex-col">
+        <div class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/60 px-5 py-3 text-xs font-bold text-[var(--color-base-content)]">
+          単位・サイズ・配色
+        </div>
+        <dl class="divide-y divide-[var(--hud-border)]">
+          {
+            formatControls.map((ctrl) => (
+              <div class="px-5 py-4">
+                <dt class="flex items-center justify-between gap-2 text-sm font-bold text-[var(--color-base-content)]">
+                  <span>{ctrl.name}</span>
+                  <span class="font-mono-num rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] px-2 py-0.5 text-[11px] font-normal text-[var(--hud-muted)]">
+                    {ctrl.value}
+                  </span>
+                </dt>
+                <dd class="mt-1.5 text-xs leading-relaxed text-[var(--hud-text-secondary)]">
+                  {ctrl.desc}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="mt-auto border-t border-[var(--hud-border)] bg-[var(--color-base-100)]/40 px-5 py-4 text-xs leading-relaxed text-[var(--hud-muted)]">
+          ツールバーで切り替えた表示状態は、待機中・戦闘中・履歴のどの画面にもすぐ反映され、試合の進行を止めずに見やすさを整えられます。
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Detail Modals & History -->
   <section class="border-t border-[var(--hud-border)] bg-[var(--color-base-200)]/40">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div class="grid gap-6 lg:grid-cols-2">
-        <!-- Detail Modals -->
-        <article class="hud-panel flex flex-col justify-between p-5 sm:p-6">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
-              <Icon name="user" size={16} />
-              <span>詳細ウィンドウ</span>
+    <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6">
+      <!-- Detail Modals -->
+      <article class="grid gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+            <Icon name="user" size={18} class="text-[var(--color-primary)]" />
+            <span>名前や艦名をクリックして詳細を開く</span>
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            戦績テーブル上のプレイヤー名または艦名をクリックすると、便利な詳細ウィンドウが開きます。
+          </p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div class="hud-panel p-4">
+              <h3 class="text-xs font-bold text-[var(--color-base-content)]">プレイヤー名をクリック</h3>
+              <ul class="mt-2.5 space-y-2 text-xs text-[var(--hud-text-secondary)]">
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>プレイヤー名をワンクリックコピー</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>本人の WoWS Numbers をブラウザで開く</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>所属クランのページを開く（所属時）</span>
+                </li>
+              </ul>
             </div>
-            <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)]">
-              名前や艦名をクリックして詳細を開く
-            </h2>
-            <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-              戦績テーブル上のプレイヤー名または艦艇名をクリックすると、便利な詳細ウィンドウが開きます。
-            </p>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
-              <div class="rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] p-3.5">
-                <h3 class="text-xs font-bold text-[var(--color-base-content)]">プレイヤー名をクリック</h3>
-                <ul class="mt-1.5 space-y-1 text-xs text-[var(--hud-text-secondary)]">
-                  <li>・プレイヤー名をワンクリックコピー</li>
-                  <li>・本人の WoWS Numbers をブラウザで開く</li>
-                  <li>・所属クランのページを開く（所属時）</li>
-                </ul>
-              </div>
-              <div class="rounded-[2px] border border-[var(--hud-border)] bg-[var(--color-base-100)] p-3.5">
-                <h3 class="text-xs font-bold text-[var(--color-base-content)]">艦名をクリック</h3>
-                <ul class="mt-1.5 space-y-1 text-xs text-[var(--hud-text-secondary)]">
-                  <li>・艦艇名をワンクリックコピー</li>
-                  <li>・艦艇の統計ページをブラウザで開く</li>
-                  <li>・ランク別の目標ダメージ目安表を表示</li>
-                </ul>
-              </div>
+            <div class="hud-panel p-4">
+              <h3 class="text-xs font-bold text-[var(--color-base-content)]">艦名をクリック</h3>
+              <ul class="mt-2.5 space-y-2 text-xs text-[var(--hud-text-secondary)]">
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>艦名をワンクリックコピー</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>艦艇の統計ページをブラウザで開く</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                  />
+                  <span>ランク別の目標ダメージ目安表を表示</span>
+                </li>
+              </ul>
             </div>
           </div>
-          <div class="mt-5">
-            <ScreenshotFrame
-              src="/img/detail_modals.webp"
-              width={808}
-              height={388}
-              caption="プレイヤー情報ウィンドウの表示例"
-              alt="プレイヤー情報ウィンドウの表示例"
-            />
-          </div>
-        </article>
+        </div>
+        <div class="lg:col-span-5">
+          <ScreenshotFrame
+            src="/img/detail_modals.webp"
+            width={952}
+            height={540}
+            caption="プレイヤー情報ウィンドウの表示例"
+            alt="プレイヤー情報ウィンドウの表示例"
+          />
+        </div>
+      </article>
 
-        <!-- Battle History -->
-        <article class="hud-panel flex flex-col justify-between p-5 sm:p-6">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-accent)]">
-              <Icon name="history" size={16} />
-              <span>戦闘履歴</span>
-            </div>
-            <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)]">
-              終わった試合をあとから見返す
-            </h2>
-            <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-              戦績を取得した試合は自動的にパソコンへ保存されます。左メニューの「履歴」からいつでも振り返れます。
-            </p>
-            <ul class="mt-4 space-y-1.5 text-xs leading-relaxed text-[var(--hud-text-secondary)]">
-              <li>・日時 / 自艦 / マップ / 戦闘ルールの一覧が新しい順に並びます</li>
-              <li>・行をクリックすると、当時の戦績テーブルをそのまま再表示します</li>
-              <li>・初期設定では直近 100 件まで保存され、設定で最大 999 件まで増やせます。上限を超えると古い記録から自動で削除されます</li>
-              <li>・履歴を見ている最中に次の試合が始まったら、左メニュー「戦闘」で今の試合に戻れます</li>
-            </ul>
-          </div>
-          <div class="mt-5">
-            <ScreenshotFrame
-              src="/img/history_list.webp"
-              width={1998}
-              height={316}
-              alt="戦闘履歴一覧画面"
-            />
-          </div>
-        </article>
-      </div>
+      <!-- Battle History -->
+      <article class="border-t border-[var(--hud-border)] pt-10">
+        <div class="max-w-3xl">
+          <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+            <Icon name="history" size={18} class="text-[var(--color-primary)]" />
+            <span>終わった試合をあとから見返す</span>
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            戦績を取得した試合は自動的にパソコンへ保存されます。左メニューの「履歴」からいつでも振り返れます。
+          </p>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>日時 / 自艦 / マップ / 戦闘ルールの一覧が新しい順に並びます</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>行をクリックすると、当時の戦績テーブルをそのまま再表示します</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>初期設定では直近 100 件まで保存され、設定で最大 999 件まで増やせます。上限を超えると古い記録から自動で削除されます</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>履歴を見ている最中に次の試合が始まったら、左メニュー「戦闘」で今の試合に戻れます</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-5">
+          <ScreenshotFrame
+            src="/img/history_list.webp"
+            width={1998}
+            height={316}
+            alt="戦闘履歴一覧画面"
+            scrollableOnMobile={true}
+          />
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- Customize Settings -->
-  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-    <div class="hud-panel p-6 sm:p-8">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-5">
-          <div class="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
-            <Icon name="sliders-horizontal" size={16} />
-            <span>表示のカスタマイズ</span>
-          </div>
-          <h2 class="mt-1.5 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
-            必要な項目だけを選んで並べる
+  <section class="border-t border-[var(--hud-border)]">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+          <h2 class="flex items-center gap-2 text-xl font-bold text-[var(--color-base-content)] sm:text-2xl">
+            <Icon name="sliders-horizontal" size={18} class="text-[var(--color-primary)]" />
+            <span>必要な項目だけを選んで並べる</span>
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
             左メニューの「設定」では、自分がよく見る項目だけを残したり、左右の並び順や小数点の桁数まで調整できます。変更はすぐ保存され、すべての画面に反映されます。
           </p>
 
           <ul class="mt-4 space-y-2.5 text-sm text-[var(--hud-text-secondary)]">
-            <li>
-              <span class="font-bold text-[var(--color-base-content)]">プレイヤー・艦名設定：</span>
-              クラン言語の国旗表示、艦艇の国旗表示、プレイヤー名の PR 色分けを切り替えられます。
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>
+                <span class="font-bold text-[var(--color-base-content)]">プレイヤー・艦名設定：</span>
+                クラン言語の国旗表示、艦艇の国旗表示、プレイヤー名の PR 色分けを切り替えられます。
+              </span>
             </li>
-            <li>
-              <span class="font-bold text-[var(--color-base-content)]">統計カラム設定：</span>
-              艦成績の14項目、総合成績の15項目ごとに、表示の ON / OFF や並び順を ▲ / ▼ ボタンで変更できます。
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>
+                <span class="font-bold text-[var(--color-base-content)]">統計カラム設定：</span>
+                艦成績の14項目、総合成績の15項目ごとに、表示の ON / OFF や並び順を ▲ / ▼ ボタンで変更できます。
+              </span>
             </li>
-            <li>
-              <span class="font-bold text-[var(--color-base-content)]">いつでも初期化可能：</span>
-              設定右下「表示設定をデフォルトに戻す」から最初の状態に戻せます。
+            <li class="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+              />
+              <span>
+                <span class="font-bold text-[var(--color-base-content)]">いつでも初期化可能：</span>
+                設定右下「表示設定をデフォルトに戻す」から最初の状態に戻せます。
+              </span>
             </li>
           </ul>
         </div>
 
         <div class="lg:col-span-7">
-          <ScreenshotFrame
-            src="/img/settings_columns.webp"
-            width={1676}
-            height={1864}
-            alt="統計カラム設定画面"
-            caption="表示項目・順番・小数点桁数のカスタマイズ画面"
-          />
+          <figure class="hud-panel overflow-hidden">
+            <figcaption class="border-b border-[var(--hud-border)] bg-[var(--color-base-100)]/60 px-3.5 py-2 text-xs text-[var(--hud-muted)]">
+              表示項目・順番・小数点桁数の設定画面（パソコン表示では枠内をスクロールして確認できます）
+            </figcaption>
+            <div
+              tabindex="0"
+              role="region"
+              aria-label="統計カラム設定画面のプレビュー"
+              class="bg-[var(--color-base-100)] p-1.5 sm:p-2 lg:max-h-[540px] lg:overflow-y-auto"
+            >
+              <img
+                src={withBase("/img/settings_columns.webp")}
+                width="1676"
+                height="1864"
+                alt="統計カラム設定画面"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full rounded-[2px]"
+              />
+            </div>
+          </figure>
         </div>
       </div>
     </div>
@@ -451,7 +590,7 @@ const toolbarControls = [
     title="色分けの基準と全17項目の解説"
     description="紫・緑・オレンジといった8段階の色の基準と、選べる全17種類の項目をわかりやすくまとめました。"
     nextHref="/reference/"
-    nextLabel="見かた・設定を見る"
+    nextLabel="見かた・設定へ進む"
     showDownload={false}
   />
 
@@ -459,6 +598,7 @@ const toolbarControls = [
     const pins = document.querySelectorAll<HTMLButtonElement>("[data-hotspot-pin]");
     const btns = document.querySelectorAll<HTMLButtonElement>("[data-hotspot-btn]");
     const details = document.querySelectorAll<HTMLElement>("[data-hotspot-detail]");
+    const zones = document.querySelectorAll<HTMLElement>("[data-hotspot-zone]");
 
     function selectHotspot(targetId: string) {
       pins.forEach((pin) => {
@@ -469,6 +609,12 @@ const toolbarControls = [
       btns.forEach((btn) => {
         const active = btn.dataset.hotspotBtn === targetId;
         btn.setAttribute("aria-pressed", String(active));
+      });
+
+      zones.forEach((zone) => {
+        const active = zone.dataset.hotspotZone === targetId;
+        zone.classList.toggle("opacity-100", active);
+        zone.classList.toggle("opacity-0", !active);
       });
 
       details.forEach((panel) => {
