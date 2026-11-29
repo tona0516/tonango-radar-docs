@@ -2,7 +2,7 @@ export const SITE = {
   name: "TonangoRadar",
   tagline: "World of Warships 向け 無料戦績レーダー",
   description:
-    "World of Warships の対戦が始まると自動で戦績を表示。チーム戦力の比較やプレイヤー成績の確認ができるWindows向け無料デスクトップアプリ「TonangoRadar」の公式サイトです。",
+    "World of Warships の試合が始まると自動で戦績を表示する、Windows 向けの無料アプリ「TonangoRadar」の公式サイトです。チームの戦力比較や、各プレイヤーの成績確認に使えます。",
   copyright: "© 2026 tonango",
 } as const;
 
@@ -36,11 +36,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     label: "見かた・設定",
     href: "/reference/",
-    description: "レーティング色と17項目の解説",
+    description: "色の見かたと全17項目の解説",
   },
   {
     label: "困ったときは",
     href: "/faq/",
-    description: "よくある症状とサポート案内",
+    description: "よくある症状と問い合わせ先",
   },
 ];

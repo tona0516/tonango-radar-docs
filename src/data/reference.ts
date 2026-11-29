@@ -13,7 +13,7 @@ export const RATING_TIERS: readonly RatingTier[] = [
   {
     name: "Super Unicum",
     labelJa: "トップ層（超上級）",
-    summary: "戦局を一人で左右する極めて高い実力のプレイヤー",
+    summary: "トップクラスの実力を持つプレイヤー",
     baseColor: "#A00DC5",
     darkDisplayColor: "#d359f9",
     pr: "2450 以上",
@@ -23,7 +23,7 @@ export const RATING_TIERS: readonly RatingTier[] = [
   {
     name: "Unicum",
     labelJa: "上級プレイヤー",
-    summary: "非常に高い勝率と安定感を誇る要注意プレイヤー",
+    summary: "高い勝率と安定感を持つ実力者",
     baseColor: "#D042F3",
     darkDisplayColor: "#ee7eff",
     pr: "2100 以上",
@@ -33,7 +33,7 @@ export const RATING_TIERS: readonly RatingTier[] = [
   {
     name: "Great",
     labelJa: "かなり優秀",
-    summary: "チームの勝ち筋を作れる頼もしい実力者",
+    summary: "勝率・ダメージともに水準が高いプレイヤー",
     baseColor: "#02C9B3",
     darkDisplayColor: "#5efbe4",
     pr: "1750 以上",
@@ -43,7 +43,7 @@ export const RATING_TIERS: readonly RatingTier[] = [
   {
     name: "Very Good",
     labelJa: "優秀",
-    summary: "期待値以上の働きを安定して出せるプレイヤー",
+    summary: "平均を大きく上回る成績を出せるプレイヤー",
     baseColor: "#318000",
     darkDisplayColor: "#68b13c",
     pr: "1550 以上",
@@ -217,7 +217,7 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultShown: false,
     decimals: "0 / 1 / 2（初期値 0）",
     description:
-      "プレミアムアカウント補正を含めた1戦あたりの平均取得経験値です。",
+      "プレミアムアカウントの補正を含めた、1戦あたりの平均経験値です。",
   },
   {
     id: "battles",
@@ -269,7 +269,7 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultOverall: false,
     defaultShown: false,
     decimals: "0 / 1 / 2（初期値 1）",
-    description: "1戦あたりに撃墜した航空機の平均機数です（艦成績のみ）。",
+    description: "1戦あたりに撃墜した航空機の平均機数です。艦成績のみ対応です。",
   },
   {
     id: "accuracy",
@@ -281,7 +281,7 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultOverall: false,
     defaultShown: false,
     decimals: "0 / 1 / 2（初期値 1）",
-    description: "主砲と魚雷それぞれの命中率（主砲% | 魚雷%）を表示します（艦成績のみ）。",
+    description: "主砲と魚雷それぞれの命中率（主砲% | 魚雷%）を表示します。艦成績のみ対応です。",
   },
   {
     id: "survival-detail",
@@ -318,7 +318,7 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultOverall: true,
     defaultShown: true,
     decimals: "0 / 1 / 2（初期値 1）",
-    description: "これまで乗ってきた艦艇の加重平均Tierです（総合成績のみ）。",
+    description: "これまで乗ってきた艦艇の加重平均Tierです。総合成績のみ対応です。",
   },
   {
     id: "tier-ratio",
@@ -331,7 +331,7 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultShown: false,
     decimals: "0 / 1 / 2（初期値 1）",
     description:
-      "Low（Tier 1〜4）/ Mid（Tier 5〜7）/ High（Tier 8〜★）のどれを多く遊んでいるかを横棒グラフで表示します（総合成績のみ）。",
+      "Tier 1〜4（Low）・Tier 5〜7（Mid）・Tier 8〜★（High）の割合を横棒グラフで表示します。総合成績のみ対応です。",
   },
   {
     id: "ship-type-ratio",
@@ -344,6 +344,6 @@ export const STAT_COLUMNS: readonly StatColumnItem[] = [
     defaultShown: false,
     decimals: "0 / 1 / 2（初期値 1）",
     description:
-      "潜水艦・駆逐艦・巡洋艦・戦艦・空母の使用割合を横棒グラフで表示します（総合成績のみ）。",
+      "潜水艦・駆逐艦・巡洋艦・戦艦・空母の使用割合を横棒グラフで表示します。総合成績のみ対応です。",
   },
 ];

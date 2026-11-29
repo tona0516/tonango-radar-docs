@@ -29,7 +29,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         <span>色のルール・統計項目リファレンス</span>
       </div>
       <h1 class="mt-2 text-2xl font-bold text-[var(--color-base-content)] sm:text-3xl">
-        見かた・設定（色ルール ＆ 全17項目）
+        見かた・設定
       </h1>
       <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--hud-text-secondary)] sm:text-base">
         数値の色分けが表す強さの目安と、テーブルに追加できる全17種類の項目の意味を確認できます。
@@ -61,7 +61,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
     </div>
 
     <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-      PR・勝率・平均ダメージ（艦成績のみ）・プレイヤー名（設定で文字色タイプを「艦成績のPR」または「総合成績のPR」にした場合）は、数値が基準値以上になると次の8段階で色分けされます。また、実際のアプリ画面では選択中のテーマ（DARK / LIGHT）に合わせて文字が読みやすい明るさに自動調整されます。
+      PR・勝率・艦ごとの平均ダメージは、値が基準以上になると次の8段階で色分けされます。設定でプレイヤー名の文字色タイプに「艦成績のPR」または「総合成績のPR」を選んでいる場合は、プレイヤー名にも同じ色が適用されます。実際の画面では、選択中のテーマ（DARK / LIGHT）に合わせて見やすい明るさに自動調整されます。
     </p>
 
     <!-- Visual Rating Scale Bar -->
@@ -341,7 +341,7 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
               </div>
 
               <div class="mt-4 flex items-center justify-between border-t border-[var(--hud-border)] pt-2.5 text-xs text-[var(--hud-muted)]">
-                <span>小数点桁数設定</span>
+                <span>小数点の桁数</span>
                 <span class="font-mono-num text-[var(--color-base-content)]">{col.decimals}</span>
               </div>
             </article>
@@ -366,13 +366,13 @@ const overallCount = STAT_COLUMNS.filter((c) => c.supportsOverall).length;
         設定データ・キャッシュの保存場所について
       </h3>
       <p class="mt-2 text-sm leading-relaxed text-[var(--hud-text-secondary)]">
-        アプリ内の「設定」画面の一番下にある「システム・サポート情報」から、設定ファイルや履歴ファイルが入った「設定データフォルダ」と、ログファイルが入った「キャッシュフォルダ」をワンクリックで開けます。バージョン確認や不具合相談の際にご活用ください。
+        アプリの「設定」画面の一番下に「システム・サポート情報」があります。ここから、設定や履歴が入った「設定データフォルダ」と、ログが入った「キャッシュフォルダ」をすぐ開けます。バージョンの確認や不具合の相談に使えます。
       </p>
     </div>
   </section>
 
   <CtaBanner
-    title="もし表示や動作でお困りの場合は"
+    title="動作や表示で困ったときは"
     description="「戦績が出ない」「PRIVATEとは？」など、よくある質問と解決方法を症状別にまとめています。"
     nextHref="/faq/"
     nextLabel="よくある質問・対処法を見る"
